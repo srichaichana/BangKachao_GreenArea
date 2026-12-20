@@ -34,7 +34,7 @@ with AlphaEarth Satellite Embeddings on Google Earth Engine. Google Cloud / Eart
 | พื้นที่บก / Land | ตัดน้ำด้วย JRC Global Surface Water v1.4 (เกิดน้ำ ≥ 50%) เหลือ 1,663 ha |
 | การเปลี่ยนแปลง / Change | เฉลี่ย 2 ปีแรก (2017–2018) เทียบ 2 ปีสุดท้าย (2024–2025): คงเดิม เพิ่ม ลด และแนวโน้มรายพิกเซล |
 
-ข้อมูลภาคสนาม 39 เซลล์ (118 ซับพล็อต, 11 แปลง) มาจากบทความ AGC คุ้งบางกะเจ้า (Table S1) และฝังไว้ใน `gee/app.js` แล้ว
+ข้อมูลภาคสนาม 39 เซลล์ (118 ซับพล็อต, 11 แปลง) มาจากบทความ AGC คุ้งบางกะเจ้า (Table S1) และฝังไว้ในแอปแล้ว
 
 ## ผลหลัก / Key results
 
@@ -50,7 +50,6 @@ with AlphaEarth Satellite Embeddings on Google Earth Engine. Google Cloud / Eart
 
 ```
 BangKachao_GreenArea/
-├── gee/app.js                         # Earth Engine App (ขอบเขต 6 ตำบล + เซลล์ภาคสนามฝังในโค้ด)
 ├── docs/index.html                    # หน้าแผนที่ (GitHub Pages) ฝังแอป GEE
 ├── docs/report.html                   # รายงานบนเว็บ (ส่วนที่ 1 โครงการ, ส่วนที่ 2 ทศวรรษ)
 ├── docs/report/*.pdf, *.docx          # รายงานฉบับเต็ม PDF และ Word
@@ -61,15 +60,9 @@ BangKachao_GreenArea/
 └── boundary/bangkrachao_6tambon.geojson
 ```
 
-## 1. เผยแพร่แอป Earth Engine / Publish the EE app
+## 1. แอป Earth Engine / EE app
 
-1. เปิด https://code.earthengine.google.com → **Scripts → NEW → File** ชื่อ `aef_monitor` วางโค้ดจาก `gee/app.js` → **Save** → **Run**
-2. **Apps → NEW APP**
-   - Project: `ee-jamroon1`
-   - Name: `bangkachao-aef-monitor`
-   - Source: สคริปต์ `aef_monitor`
-   - Access: public → **Publish**
-3. ถ้าตั้งชื่อแอปอื่น แก้ `APP_URL` ใน `docs/index.html`
+https://ee-jamroon1.projects.earthengine.app/view/bangkachao-aef-monitor
 
 แอปคำนวณทุกอย่างสดจาก Earth Engine ไม่ต้องอัปโหลดข้อมูล: เลือกปี เลือกตำบล ปรับเกณฑ์ คลิกแผนที่เพื่อดูกราฟรายปีของจุด และดาวน์โหลดตารางเป็น CSV
 
