@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายงาน: หย่อมคล้ายป่า คุ้งบางกะเจ้า 2017–2025 | Bang Kachao Forest-like Patch Monitor</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="vendor/chart.umd.min.js"></script>
+<style>
+  :root{--g:#1b5e20;--gd:#0f3d2e;--gold:#c9a227;--teal:#01665e;--brown:#8c510a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Sarabun',system-ui,sans-serif;color:#1f2a24;background:#f6f9f6;line-height:1.65}
+  .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:8px 20px;background:linear-gradient(90deg,var(--gd),var(--g));color:#fff;border-bottom:3px solid var(--gold)}
+  .bar img{height:48px;background:#fff;border-radius:6px;padding:3px}
+  .bar .t{font-weight:700;font-size:18px;line-height:1.2}.bar .e{font-size:12px;opacity:.85}
+  .bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .bar a{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:4px 12px;background:rgba(255,255,255,.1)}
+  .bar a:hover{background:rgba(255,255,255,.25)}
+  main{max-width:1100px;margin:24px auto;padding:0 20px}
+  h1{color:var(--g);font-size:28px;margin:0 0 2px} .sub{color:#607d8b;margin:0 0 18px}
+  h2{color:var(--g);font-size:20px;margin:30px 0 10px}
+  h3{color:var(--gd);font-size:16px;margin:18px 0 6px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+  .card .num{font-size:30px;font-weight:700;color:var(--g);line-height:1.1}
+  .card .num.warn{color:#c62828} .card .num.grey{color:#546e7a}
+  .card .lbl{font-weight:600;margin-top:4px} .card .det{font-size:13px;color:#607d8b}
+  .box{background:#fff;border-radius:10px;padding:14px 22px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+  .box li{margin:6px 0}
+  .chart{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,.06);margin-bottom:14px}
+  .chart canvas{width:100%!important;max-height:380px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  figure{margin:0 0 14px;background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+  figure img{width:100%;height:auto;display:block;border-radius:6px}
+  figcaption{font-size:13px;color:#546e7a;margin-top:6px}
+  table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.06);font-size:14px}
+  th,td{padding:7px 10px;border-bottom:1px solid #e0e6e0;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{background:#e8f5e9;color:var(--gd);font-weight:600}
+  tr.tot td{font-weight:700;background:#f1f8e9}
+  .pos{color:#1a7f37}.neg{color:#c62828}
+  .dl{display:flex;gap:10px;flex-wrap:wrap}
+  .dl a{display:inline-block;text-decoration:none;background:var(--g);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600}
+  .dl a.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
+  .note{font-size:13px;color:#607d8b;margin-top:8px}
+  @media(max-width:760px){.bar .e{display:none}h1{font-size:22px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><img src="logo.png" alt="logo">
+  <div><div class="t">ติดตามหย่อมคล้ายป่า คุ้งบางกะเจ้า</div><div class="e">Bang Kachao Forest-like Patch Monitor · AlphaEarth Satellite Embedding</div></div>
+  <nav><a href="./">แผนที่ / Map</a><a href="#project">โครงการ / Project</a><a href="#decade">ทศวรรษ / Decade</a><a href="#data">ดาวน์โหลด</a><a href="https://github.com/srichaichana/BangKachao_GreenArea" target="_blank">โค้ด / Code</a></nav>
+</div>
+<main>
+  <h1>สรุปผลและรายงาน</h1>
+  <p class="sub">Summary and report · ส่วนที่ 1 ช่วงโครงการ OUR Khung BangKachao (แผน 5 ปี 2562–2566) · ส่วนที่ 2 รอบทศวรรษ 2017–2025 · AlphaEarth Satellite Embedding (Google Earth Engine)</p>
+
+  <div class="cards">
+    <div class="card"><div class="num">10.5%</div><div class="lbl">พื้นที่คล้ายป่า ปี 2025</div><div class="det">175 ha (1,096 ไร่) จากพื้นที่บก 1,663 ha · ปี 2017 = 12.7%</div></div>
+    <div class="card"><div class="num grey">6.6–16.4%</div><div class="lbl">แกว่งรายปี 2017–2025</div><div class="det">ทุกตำบลขึ้นลงพร้อมกัน ต่ำในปี 2018, 2021 สูงในปี 2019, 2022, 2023</div></div>
+    <div class="card"><div class="num grey">+12 ha</div><div class="lbl">สุทธิ 2017–18 → 2024–25</div><div class="det">เพิ่ม 76 ha ลด 64 ha (+7.4%) เล็กกว่าความแกว่งรายปี จึงยังสรุปไม่ได้</div></div>
+    <div class="card"><div class="num">บางกะเจ้า</div><div class="lbl">สัดส่วนคล้ายป่าสูงที่สุด</div><div class="det">14–29% ทุกปี รองลงมาคือบางกระสอบ</div></div>
+  </div>
+
+  <h2>สรุปผล</h2>
+  <div class="box"><ul>
+    <li><b>embedding ไม่ช่วยทำนายคาร์บอน:</b> embedding อย่างเดียวได้ R² 0.31–0.34 เทียบกับ 0.63 ของตัวแปร 14 ตัวในบทความ และการรวมกันไม่ช่วย (ΔR² −0.03, ช่วง 95% −0.08 ถึง 0.00)</li>
+    <li><b>ดัชนี N−E แยกป่าออกจากสวนได้:</b> เรียงลำดับ AGC ของเซลล์ภาคสนามได้ Spearman ρ 0.78 (กันแปลงออก) และสัมพันธ์กับความสูงเรือนยอด CHMv2 (ρ 0.86) จึงเป็นตัวแทนความสูงเรือนยอดที่ย้อนหลังได้ทุกปี</li>
+    <li><b>อันดับตำบลคงที่และเชื่อถือได้:</b> บางกะเจ้าและบางกระสอบมีหย่อมคล้ายป่ามากที่สุด บางน้ำผึ้ง บางยอ และทรงคนองน้อยที่สุด</li>
+    <li><b>การเปลี่ยนแปลงสุทธิยังสรุปไม่ได้:</b> ระดับดัชนีขึ้นลงพร้อมกันทั้งพื้นที่ในบางปี การเพิ่มสุทธิ 12 ha และความต่างของแนวโน้มก่อนและหลังกฎกระทรวง พ.ศ. 2562 จึงยังแยกไม่ออกจากผลของข้อมูลรายปี</li>
+    <li><b>ควรตรวจจุดที่เปลี่ยน:</b> หย่อมลด 4.6 ha และหย่อมเพิ่ม 2.9 ha ที่ใหญ่ที่สุดอยู่ในตำบลบางกระสอบ ควรยืนยันด้วยภาพ Google Earth ย้อนหลังหรือการสำรวจภาคสนาม</li>
+  </ul>
+  <p class="note">ข้อจำกัด: ดัชนีเป็นตัวแทนความเป็นป่า ไม่ใช่ปริมาณคาร์บอน · ใช้เวกเตอร์อ้างอิงปี 2024 กับทุกปี · ช่วงก่อนกฎกระทรวงมีเพียง 3 ปี (2017–2019) · พื้นที่บกตัดแม่น้ำด้วย JRC Global Surface Water (เกิดน้ำ ≥ 50%)</p></div>
+
+  <h2 id="project" style="font-size:24px;margin-top:36px">ส่วนที่ 1  ช่วงโครงการ OUR Khung BangKachao (แผน 5 ปี 2562–2566)</h2>
+  <div class="box"><p>มูลนิธิชัยพัฒนาเปิดตัวโครงการ OUR Khung BangKachao เมื่อ 24 กรกฎาคม 2561 ร่วมกับภาครัฐ เอกชน สถาบันการศึกษา วัด และชุมชน
+  ใช้แนวทางสานพลัง (Social Collaboration) และ "เข้าใจ เข้าถึง พัฒนา" กับชุมชนทั้ง 6 ตำบล ภาคีเริ่มจากราว 30 องค์กร และขยายเป็นกว่า 100 องค์กร
+  แผน 5 ปี 2562–2566 เน้นเพิ่มและฟื้นฟูพื้นที่สีเขียว ควบคู่กับรายได้และการจัดการทรัพยากร</p>
+  <p class="note">ช่วงที่เทียบ: ก่อนโครงการ 2017–2018 · ระหว่างแผน 2019–2023 · ท้ายแผน 2022–2023 · หลังแผน 2024–2025</p></div>
+  <div class="cards" style="margin-top:14px">
+    <div class="card"><div class="num grey">10.4%</div><div class="lbl">ก่อนโครงการ 2017–2018</div><div class="det">สัดส่วนพื้นที่คล้ายป่าทั้งคุ้ง</div></div>
+    <div class="card"><div class="num">15.3%</div><div class="lbl">ท้ายแผน 2022–2023</div><div class="det">+5.0 จุดร้อยละ หรือ +82 ha จากช่วงก่อนโครงการ</div></div>
+    <div class="card"><div class="num grey">10.7%</div><div class="lbl">หลังแผน 2024–2025</div><div class="det">เหลือ +0.3 จุดร้อยละ จากช่วงก่อนโครงการ</div></div>
+    <div class="card"><div class="num" style="font-size:22px">บางกะเจ้า · ทรงคนอง</div><div class="lbl">ยังสูงกว่าฐานหลังจบแผน</div><div class="det">+3.2 และ +2.7 จุดร้อยละ</div></div>
+  </div>
+  <figure style="margin-top:14px"><img src="img/p1_timeline.png" alt="สัดส่วนพื้นที่คล้ายป่ารายปีกับแผน 5 ปี"><figcaption>สัดส่วนพื้นที่คล้ายป่ารายปี แถบเขียวคือแผน 5 ปี 2562–2566 เส้นประคือวันเปิดตัวโครงการ</figcaption></figure>
+  <div class="grid2">
+    <figure><img src="img/p2_periods.png" alt="สัดส่วนตามช่วง"><figcaption>สัดส่วนพื้นที่คล้ายป่าเฉลี่ยในแต่ละช่วงของโครงการ</figcaption></figure>
+    <figure><img src="img/p3_change_pp.png" alt="เปลี่ยนจากฐาน"><figcaption>เปลี่ยนจากช่วงก่อนโครงการ: ท้ายแผนและหลังแผน (จุดร้อยละ)</figcaption></figure>
+  </div>
+  <table id="tProject"></table>
+  <div class="grid2" style="margin-top:14px">
+    <figure><img src="img/p4_stability.png" alt="ตรวจความนิ่ง"><figcaption>ดัชนีที่เซลล์ป่า N ก็สูงขึ้นในปี 2022–2023 ซึ่งไม่ควรเปลี่ยน</figcaption></figure>
+    <div class="box" style="align-self:start"><p><b>อ่านผลอย่างระมัดระวัง:</b> ค่าเฉลี่ยของเซลล์ป่า N เพิ่มจาก 0.023 เป็น 0.056 ในช่วงท้ายแผน แล้วลดเป็น 0.042 หลังแผน ส่วนใหญ่ของที่เพิ่มจึงมาจากความต่างของข้อมูลรายปี</p>
+    <p>ผลนี้ยังไม่ใช่หลักฐานว่าโครงการได้ผลหรือไม่ เพราะไม่มีพื้นที่เปรียบเทียบนอกโครงการ ให้ตรวจด้วยตัวเลือก "ปรับระดับรายปี" ในแอป และติดตามบางกะเจ้ากับทรงคนองต่อ</p></div>
+  </div>
+
+  <h2 id="decade" style="font-size:24px;margin-top:40px">ส่วนที่ 2  รอบทศวรรษ 2017–2025</h2>
+  <h2>1. สัดส่วนพื้นที่คล้ายป่ารายปี</h2>
+  <div class="chart"><canvas id="cShare"></canvas></div>
+  <p class="note">เส้นสีน้ำเงินคือทั้งคุ้ง เส้นสีเทาคือแต่ละตำบล เส้นประคือวันที่กฎกระทรวงมีผล (1 มีนาคม 2562)</p>
+
+  <h2>2. ตรวจความนิ่งของข้อมูล</h2>
+  <div class="grid2">
+    <div class="chart"><canvas id="cStab"></canvas></div>
+    <div class="box" style="align-self:start">
+      <p>ค่าดัชนีของเซลล์ป่า N อยู่ระหว่าง 0.021 ถึง 0.060 แกว่งราว 40% ของระยะห่างเฉลี่ยระหว่าง N กับ E (0.092)</p>
+      <p>เส้น N, E และ U แยกกันทุกปี การจัดลำดับระหว่างชนิดพื้นที่จึงเชื่อถือได้ แต่ระดับของดัชนีในแต่ละปีมีผลของข้อมูลปนอยู่</p>
+    </div>
+  </div>
+
+  <h2>3. การเปลี่ยนแปลงรายตำบล</h2>
+  <div class="chart"><canvas id="cChange"></canvas></div>
+  <table id="tChange"></table>
+  <p class="note">เทียบค่าเฉลี่ยปี 2017–2018 กับ 2024–2025 · ร้อยละของทรงคนองดูสูงเพราะฐานเล็ก (11.8 ha) · พื้นที่ที่ทั้งเพิ่มและลดรวม 141 ha ใกล้เคียงกับพื้นที่คล้ายป่าทั้งหมด จึงเป็นการสลับที่ของพิกเซลรอบเกณฑ์มากกว่าการเปลี่ยนแปลงสุทธิ</p>
+
+  <h2>4. แผนที่</h2>
+  <figure><img src="img/fig_index_yearly.png" alt="ดัชนี N−E รายปี"><figcaption>ดัชนี N−E รายปี 2017–2025 สีฟ้าอมเขียว = คล้ายป่า สีน้ำตาล = คล้ายสวนหรือพื้นที่เปิด</figcaption></figure>
+  <figure><img src="img/fig_tambon_maps.png" alt="การเปลี่ยนแปลงรายตำบล"><figcaption>(a) การเปลี่ยนแปลงสุทธิรายตำบล (b) ตำแหน่งที่เพิ่มและลด (c) สัดส่วนคล้ายป่ารายปีของแต่ละตำบล</figcaption></figure>
+  <figure><img src="img/fig_change_zoom.png" alt="หย่อมที่เปลี่ยนมากที่สุด"><figcaption>หย่อมลด 4.6 ha และหย่อมเพิ่ม 2.9 ha ในตำบลบางกระสอบ: Sentinel-2 ปี 2017 (L1C มีหมอกควัน) และปี 2025</figcaption></figure>
+  <div class="grid2">
+    <figure><img src="img/fig_embedding_maps_2024.png" alt="embedding 2024"><figcaption>Sentinel-2 ปี 2024, embedding แสดงเป็นสี และความคล้ายกับป่า N: เกือบทั้งคุ้งคล้าย N จึงต้องใช้ดัชนี N−E</figcaption></figure>
+    <figure><img src="img/fig_N_minus_E_2024.png" alt="ดัชนี N−E 2024"><figcaption>ดัชนี N−E ปี 2024 กับเซลล์ภาคสนาม: เซลล์ N อยู่บนหย่อมสีฟ้าอมเขียว</figcaption></figure>
+  </div>
+
+  <h2>5. embedding ทำนายคาร์บอนได้ไหม</h2>
+  <table id="tModel"></table>
+  <figure style="margin-top:14px"><img src="img/fig_agc_obs_pred.png" alt="ทำนายเทียบภาคสนาม"><figcaption>ค่าทำนายแบบ leave-one-site-out เทียบกับ AGC ภาคสนาม 39 เซลล์ (118 ซับพล็อต, 11 แปลง)</figcaption></figure>
+
+  <h2 id="data">ดาวน์โหลด</h2>
+  <div class="dl">
+    <a href="report/bangkachao_aef_report_2017-2025.pdf" target="_blank">รายงาน PDF</a>
+    <a href="report/bangkachao_aef_report_2017-2025.docx" class="alt">รายงาน Word (.docx)</a>
+    <a href="slides/bangkachao_aef_slides.pdf" target="_blank" class="alt">สไลด์ PDF</a>
+    <a href="slides/bangkachao_aef_slides.pptx" class="alt">สไลด์ PowerPoint</a>
+    <a href="data/project_period_2019_2023.csv" class="alt">ช่วงโครงการ CSV</a>
+    <a href="data/forest_like_share_by_year.csv" class="alt">สัดส่วนรายปี CSV</a>
+    <a href="data/forest_like_change_by_tambon.csv" class="alt">การเปลี่ยนแปลงรายตำบล CSV</a>
+    <a href="data/field_cells_index_by_type.csv" class="alt">ดัชนีที่เซลล์ภาคสนาม CSV</a>
+    <a href="data/agc_model_comparison.csv" class="alt">เปรียบเทียบแบบจำลอง CSV</a>
+    <a href="https://github.com/srichaichana/BangKachao_GreenArea/tree/main/notebooks" class="alt">Notebook (Colab)</a>
+  </div>
+  <p class="note">ข้อมูล embedding: The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind (CC-BY 4.0) · หน่วยพื้นที่เป็นเฮกตาร์ (1 ha = 6.25 ไร่)</p>
+</main>
+
+<script>
+  Chart.defaults.font.family = "'Sarabun', system-ui, sans-serif";
+  Chart.defaults.color = '#37474f';
+  function csv(url) {
+    return fetch(url).then(r => r.text()).then(t => {
+      const [h, ...rows] = t.trim().split(/\r?\n/).map(l => l.split(','));
+      return rows.map(r => Object.fromEntries(h.map((k, i) => [k, isNaN(+r[i]) || r[i] === '' ? r[i] : +r[i]])));
+    });
+  }
+  const fmt = (v, d = 1) => (v > 0 ? '+' : '') + v.toFixed(d);
+  const regLine = {id: 'reg', afterDraw(c) {
+    const x = c.scales.x, y = c.scales.y, px = x.getPixelForValue('2019') + (x.getPixelForValue('2020') - x.getPixelForValue('2019')) * 0.17;
+    const g = c.ctx; g.save(); g.setLineDash([4, 3]); g.strokeStyle = '#90a4ae'; g.beginPath(); g.moveTo(px, y.top); g.lineTo(px, y.bottom); g.stroke();
+    g.fillStyle = '#607d8b'; g.font = "12px Sarabun"; g.fillText('กฎกระทรวงมีผล 1 มี.ค. 2562', px + 5, y.top + 12); g.restore(); }};
+
+  csv('data/forest_like_share_by_year.csv').then(d => {
+    const years = [...new Set(d.map(r => r.year))].map(String);
+    const units = [...new Set(d.map(r => r.name_th))];
+    new Chart(document.getElementById('cShare'), {type: 'line', plugins: [regLine],
+      data: {labels: years, datasets: units.map(u => {
+        const all = u === 'ทั้งคุ้ง';
+        return {label: u, data: d.filter(r => r.name_th === u).map(r => r.forest_like_share_pct),
+                borderColor: all ? '#1f6feb' : '#b0bec5', backgroundColor: all ? '#1f6feb' : '#b0bec5',
+                borderWidth: all ? 4 : 2, pointRadius: all ? 4 : 2, order: all ? 0 : 1};
+      })},
+      options: {responsive: true, plugins: {title: {display: true, text: 'พื้นที่คล้ายป่าทุกตำบลขึ้นลงพร้อมกันในปีเดียวกัน (ทั้งคุ้ง 6.6–16.4%)', font: {size: 16}},
+                tooltip: {callbacks: {label: c => `${c.dataset.label}: ${c.parsed.y}%`}}, legend: {position: 'right'}},
+                scales: {y: {beginAtZero: true, title: {display: true, text: '% ของพื้นที่บก'}}}}});
+  });
+
+  csv('data/field_cells_index_by_type.csv').then(d => {
+    const col = {N: '#1b7837', E: '#d95f02', U: '#7570b3'}, nm = {N: 'N ป่าอนุรักษ์', E: 'E สวนผสม', U: 'U ที่อยู่อาศัย'};
+    new Chart(document.getElementById('cStab'), {type: 'line',
+      data: {labels: d.map(r => String(r.year)), datasets: ['N', 'E', 'U'].map(k => ({label: nm[k], data: d.map(r => r[k]), borderColor: col[k], backgroundColor: col[k], pointRadius: 3}))},
+      options: {plugins: {title: {display: true, text: 'ดัชนี N−E ที่เซลล์ภาคสนาม: N แยกจาก E และ U ทุกปี', font: {size: 15}}},
+                scales: {y: {title: {display: true, text: 'ดัชนี N−E'}}}}});
+  });
+
+  csv('data/forest_like_change_by_tambon.csv').then(d => {
+    const t = d.filter(r => r.name_en !== 'Whole area').sort((a, b) => b.net_ha - a.net_ha);
+    new Chart(document.getElementById('cChange'), {type: 'bar',
+      data: {labels: t.map(r => r.name_th), datasets: [
+        {label: 'เพิ่ม', data: t.map(r => r.gain_ha), backgroundColor: 'rgba(26,152,80,.75)', stack: 's'},
+        {label: 'ลด', data: t.map(r => -r.loss_ha), backgroundColor: 'rgba(215,48,39,.75)', stack: 's'},
+        {label: 'สุทธิ', data: t.map(r => r.net_ha), type: 'line', showLine: false, pointStyle: 'rectRot', pointRadius: 7, backgroundColor: '#263238', borderColor: '#263238'}]},
+      options: {indexAxis: 'y', plugins: {title: {display: true, text: 'พื้นที่ที่เพิ่มและลดใกล้กันทุกตำบล การเปลี่ยนแปลงสุทธิอยู่ระหว่าง −4.1 ถึง +9.8 ha', font: {size: 15}},
+                tooltip: {callbacks: {label: c => `${c.dataset.label}: ${Math.abs(c.parsed.x).toFixed(1)} ha`}}},
+                scales: {x: {title: {display: true, text: 'ha (2017–18 → 2024–25)'}}}}});
+    const tb = document.getElementById('tChange');
+    tb.innerHTML = '<tr><th>พื้นที่</th><th>พื้นที่บก (ha)</th><th>คล้ายป่า 2017–18</th><th>คล้ายป่า 2024–25</th><th>เพิ่ม</th><th>ลด</th><th>สุทธิ (ha)</th><th>สุทธิ (%)</th></tr>' +
+      d.map(r => `<tr class="${r.name_en === 'Whole area' ? 'tot' : ''}"><td>${r.name_th}</td><td>${r.land_ha.toFixed(1)}</td><td>${r.forest_like_2017_18_ha.toFixed(1)}</td><td>${r.forest_like_2024_25_ha.toFixed(1)}</td><td>${r.gain_ha.toFixed(1)}</td><td>${r.loss_ha.toFixed(1)}</td><td class="${r.net_ha >= 0 ? 'pos' : 'neg'}">${fmt(r.net_ha)}</td><td class="${r.net_pct_of_early >= 0 ? 'pos' : 'neg'}">${fmt(r.net_pct_of_early)}</td></tr>`).join('');
+  });
+
+  csv('data/agc_model_comparison.csv').then(d => {
+    document.getElementById('tModel').innerHTML = '<tr><th>แบบจำลอง</th><th>R²</th><th>R²w</th><th>RMSE (t C/ha)</th><th>Spearman</th><th>ΔR² เทียบ A (ช่วง 95%)</th></tr>' +
+      d.map(r => `<tr><td>${r.model}</td><td>${r.R2.toFixed(3)}</td><td>${r.R2w.toFixed(3)}</td><td>${r.RMSE_tC_ha.toFixed(1)}</td><td>${r.Spearman.toFixed(2)}</td><td>${r.dR2_vs_A === '' ? '–' : r.dR2_vs_A.toFixed(2) + ' (' + r.dR2_95CI_site_bootstrap.replace(' to ', ' ถึง ') + ')'}</td></tr>`).join('');
+  });
+  csv('data/project_period_2019_2023.csv').then(d => {
+    const o = ['บางกะเจ้า','บางกระสอบ','บางกอบัว','บางยอ','บางน้ำผึ้ง','ทรงคนอง','ทั้งคุ้ง'];
+    const r1 = v => (Math.sign(v) * Math.round(Math.abs(v) * 10 + 1e-9) / 10).toFixed(1), s1 = v => (v > 0 ? '+' : '') + r1(v);
+    document.getElementById('tProject').innerHTML = '<tr><th>ตำบล</th><th>ก่อน 2017–18 (%)</th><th>ระหว่าง 2019–23 (%)</th><th>ท้ายแผน 2022–23 (%)</th><th>หลังแผน 2024–25 (%)</th><th>ท้าย−ก่อน (จุด%)</th><th>ท้าย−ก่อน (ha)</th><th>หลัง−ก่อน (จุด%)</th></tr>' +
+      o.map(n => d.find(x => x.name_th === n)).map(x => `<tr class="${x.name_th === 'ทั้งคุ้ง' ? 'tot' : ''}"><td>${x.name_th}</td><td>${r1(x.base_2017_18_pct)}</td><td>${r1(x.project_mean_2019_23_pct)}</td><td>${r1(x.end_2022_23_pct)}</td><td>${r1(x.post_2024_25_pct)}</td><td class="pos">${s1(x.change_pp)}</td><td class="pos">${s1(x.change_ha)}</td><td class="${x.post_minus_base_pp >= 0 ? 'pos' : 'neg'}">${s1(x.post_minus_base_pp)}</td></tr>`).join('');
+  });
+</script>
+</body>
+</html>

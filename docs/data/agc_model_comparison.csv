@@ -1,0 +1,5 @@
+model,R2,R2w,RMSE_tC_ha,Spearman,dR2_vs_A,dR2_95CI_site_bootstrap
+A: 14 article inputs,0.633,0.634,10.625,0.84,,
+B: embedding PCs only,0.306,0.262,14.603,0.612,-0.327,-0.654 to -0.180
+C: 14 inputs + embedding PCs,0.605,0.604,11.02,0.836,-0.028,-0.077 to 0.001
+D: ridge on 128 embedding values,0.338,0.297,14.26,0.695,-0.294,-0.699 to -0.130

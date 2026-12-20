@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4: สถิติผู้เข้าชม -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1VXRTQBZ51"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1VXRTQBZ51');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดตามหย่อมคล้ายป่า คุ้งบางกะเจ้า | Bang Kachao Forest-like Patch Monitor</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bar-h: 72px;
+    /* Height of the Google Earth Engine Apps banner to hide (logo + search bar).
+       If a thin strip of the banner still shows, raise it (e.g. 68px);
+       if the top of the app panel is cut, lower it (e.g. 60px). */
+    --crop-top: 64px;
+    --green-dark: #0f3d2e;
+    --green: #1b5e20;
+    --gold: #c9a227;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: 'Sarabun', system-ui, sans-serif; }
+
+  header {
+    position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 10;
+    display: flex; align-items: center; gap: 14px; padding: 0 20px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green));
+    color: #fff; border-bottom: 3px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  header img { height: calc(var(--bar-h) - 14px); background: #fff; border-radius: 6px; padding: 3px; }
+  .titles { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .titles .th { 
+    font-size: 22px; 
+    font-weight: 700; 
+    line-height: 1.45;
+    padding-top: 2px;
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+  }
+  .titles .en { 
+    font-size: 14px; 
+    line-height: 1.2;
+    opacity: .85; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+  }
+  nav { margin-left: auto; display: flex; gap: 6px; }
+  nav button {
+    font: inherit; font-size: 13px; color: #fff; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3); border-radius: 18px; padding: 6px 14px; cursor: pointer;
+  }
+  nav button:hover, nav summary:hover, nav a.btn:hover { background: rgba(255,255,255,.25); }
+  nav a.btn, nav summary {
+    font: inherit; font-size: 13px; color: #fff; background: rgba(255,255,255,.12); text-decoration: none;
+    border: 1px solid rgba(255,255,255,.3); border-radius: 18px; padding: 6px 14px; cursor: pointer;
+    display: inline-block; white-space: nowrap; list-style: none;
+  }
+  nav summary::-webkit-details-marker { display: none; }
+  nav summary::after { content: ' ▾'; font-size: 11px; }
+  nav details { position: relative; }
+  nav details[open] summary { background: rgba(255,255,255,.25); }
+  .menu {
+    position: absolute; right: 0; top: calc(100% + 6px); min-width: 190px; z-index: 20;
+    background: #fff; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: 6px; border-top: 3px solid var(--gold);
+  }
+  .menu a { display: block; padding: 8px 12px; border-radius: 6px; color: var(--green-dark); text-decoration: none; font-size: 14px; }
+  .menu a:hover { background: #e8f5e9; }
+  .menu small { color: #78909c; }
+
+  .frame-wrap { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; overflow: hidden; background: #eef3ee;
+                height: calc(100vh - var(--bar-h)); height: calc(100dvh - var(--bar-h)); }
+
+  iframe {
+    position: absolute; left: 0; width: 100%; border: 0;
+    top: calc(-1 * var(--crop-top)); height: calc(100% + var(--crop-top));
+  }
+
+  #loading {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 10px; background: #eef3ee; color: var(--green); z-index: 2;
+    transition: opacity .4s;
+  }
+  #loading.hide { opacity: 0; pointer-events: none; }
+  .spinner { width: 42px; height: 42px; border: 4px solid #c8e6c9; border-top-color: var(--green);
+             border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  dialog { border: 0; border-radius: 12px; max-width: 560px; padding: 24px 28px; line-height: 1.6;
+           box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  dialog h2 { margin: 0 0 4px; color: var(--green); font-size: 20px; }
+  dialog .en { color: #607d8b; font-size: 14px; }
+  dialog button { margin-top: 12px; font: inherit; background: var(--green); color: #fff; border: 0;
+                  border-radius: 8px; padding: 8px 18px; cursor: pointer; }
+
+  nav .narrow { display: none; }
+
+  @media (max-width: 700px) {
+    :root { --bar-h: 56px; --crop-top: 56px; }   /* the banner is shorter on phones */
+    header { gap: 8px; padding: 0 10px; }
+    header img { height: 40px; }
+    .titles .th { font-size: 15px; line-height: 1.4; }
+    .titles .en { display: none; }                 /* phones: keep the bar compact */
+    nav button, nav a.btn, nav summary { padding: 5px 9px; font-size: 12px; }
+    nav a.wide, nav details.wide, nav button.wide { display: none; }   /* phones: only the Documents menu and About */
+    nav button { white-space: nowrap; }
+    nav .narrow { display: block; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="logo">
+  <div class="titles">
+    <span class="th">ติดตามหย่อมคล้ายป่า คุ้งบางกะเจ้า ด้วย AlphaEarth</span>
+    <span class="en">Bang Kachao Forest-like Patch Monitor — AlphaEarth Satellite Embedding 2017–2025</span>
+  </div>
+  <nav>
+    <details class="wide">
+      <summary>รายงาน / Report</summary>
+      <div class="menu">
+        <a href="report.html" target="_blank" rel="noopener">อ่านบนเว็บ <small>HTML</small></a>
+        <a href="report/bangkachao_aef_report_2017-2025.pdf" target="_blank" rel="noopener">ดาวน์โหลด <small>PDF</small></a>
+        <a href="report/bangkachao_aef_report_2017-2025.docx" download>ดาวน์โหลด <small>Word</small></a>
+      </div>
+    </details>
+    <details class="wide">
+      <summary>สไลด์ / Slides</summary>
+      <div class="menu">
+        <a href="slides/bangkachao_aef_slides.pdf" target="_blank" rel="noopener">เปิดดู <small>PDF</small></a>
+        <a href="slides/bangkachao_aef_slides.pptx" download>ดาวน์โหลด <small>PowerPoint</small></a>
+      </div>
+    </details>
+    <details class="wide">
+      <summary>ข้อมูล / Data</summary>
+      <div class="menu">
+        <a href="data/forest_like_share_by_year.csv" download>สัดส่วนรายปี <small>CSV</small></a>
+        <a href="data/forest_like_change_by_tambon.csv" download>การเปลี่ยนแปลงรายตำบล <small>CSV</small></a>
+        <a href="data/field_cells_index_by_type.csv" download>ดัชนีที่เซลล์ภาคสนาม <small>CSV</small></a>
+        <a href="data/project_period_2019_2023.csv" download>ช่วงโครงการ 2562–2566 <small>CSV</small></a>
+        <a href="data/agc_model_comparison.csv" download>เปรียบเทียบแบบจำลอง AGC <small>CSV</small></a>
+      </div>
+    </details>
+    <a class="btn wide" href="https://github.com/srichaichana/BangKachao_GreenArea" target="_blank" rel="noopener">โค้ด / Code</a>
+    <details class="narrow">
+      <summary>เอกสาร / Docs</summary>
+      <div class="menu">
+        <a href="report.html" target="_blank" rel="noopener">รายงาน <small>HTML</small></a>
+        <a href="report/bangkachao_aef_report_2017-2025.pdf" target="_blank" rel="noopener">รายงาน <small>PDF</small></a>
+        <a href="slides/bangkachao_aef_slides.pdf" target="_blank" rel="noopener">สไลด์ <small>PDF</small></a>
+        <a href="data/forest_like_change_by_tambon.csv" download>ข้อมูล <small>CSV</small></a>
+      </div>
+    </details>
+    <button onclick="document.getElementById('about').showModal()">เกี่ยวกับ / About</button>
+  </nav>
+</header>
+
+<div class="frame-wrap">
+  <div id="loading">
+    <div class="spinner"></div>
+    <div>กำลังโหลดแผนที่… / Loading map…</div>
+  </div>
+  <iframe id="app" title="Bang Krachao Earth Engine App" allow="fullscreen; geolocation"
+          loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+
+<dialog id="about">
+  <h2>เกี่ยวกับโครงการ</h2>
+  <div class="en">About this project</div>
+  <p>ติดตามหย่อมพื้นที่ที่มีลักษณะคล้ายป่าอนุรักษ์ใน 6 ตำบลของคุ้งบางกะเจ้า ปี 2017–2025
+     ด้วยดัชนี N−E จาก AlphaEarth Satellite Embedding เวกเตอร์อ้างอิงคำนวณจากเซลล์ภาคสนาม 39 เซลล์ (118 ซับพล็อต) ปี 2024
+     ดัชนีเป็นตัวแทนความเป็นป่า ไม่ใช่ปริมาณคาร์บอน</p>
+  <p class="en">Tracks forest-like patches in the 6 sub-districts of Bang Kachao from 2017 to 2025 with an N−E index built
+     from AlphaEarth Satellite Embeddings and 39 field cells (118 sub-plots, 2024). The index is a proxy for forest-like
+     canopy, not carbon. The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind.</p>
+  <form method="dialog"><button>ปิด / Close</button></form>
+</dialog>
+
+<script>
+  // Earth Engine app address — change if the app name changes.
+  var APP_URL = 'https://ee-jamroon1.projects.earthengine.app/view/bangkachao-aef-monitor';
+  var frame = document.getElementById('app');
+  var IS_PHONE = window.matchMedia('(max-width: 700px)').matches ||
+                 /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  frame.addEventListener('load', function () {
+    document.getElementById('loading').classList.add('hide');
+  });
+
+
+  // บอกแอป GEE ว่าเป็นมือถือ และความกว้างจอ (แอปอ่านด้วย ui.url.get)
+  frame.src = IS_PHONE
+    ? APP_URL + '#m=1&w=' + Math.round(window.innerWidth)
+    : APP_URL;
+  // close an open menu when another opens or when clicking elsewhere
+  var menus = document.querySelectorAll('nav details');
+  menus.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) menus.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('nav details')) menus.forEach(function (o) { o.open = false; });
+  });
+  // ----- สถิติ: นับการเปิดเอกสาร และการเปิดหน้าต่าง "เกี่ยวกับ" -----
+  function track(name, params) { if (window.gtag) { gtag('event', name, params || {}); } }
+  document.querySelectorAll('nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('open_document', {
+        document_name: a.textContent.replace(/\s+/g, ' ').trim(),
+        document_path: a.getAttribute('href'),
+        device_layout: IS_PHONE ? 'mobile' : 'desktop'
+      });
+    });
+  });
+  document.querySelector('nav button').addEventListener('click', function () {
+    track('open_about', {device_layout: IS_PHONE ? 'mobile' : 'desktop'});
+  });
+  frame.addEventListener('load', function () {
+    track('map_loaded', {device_layout: IS_PHONE ? 'mobile' : 'desktop'});
+  });
+</script>
+</body>
+</html>
