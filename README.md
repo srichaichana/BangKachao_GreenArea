@@ -70,6 +70,11 @@ https://ee-jamroon1.projects.earthengine.app/view/bangkachao-aef-monitor
 
 **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `docs`** แล้วรอ 1–2 นาที
 
+## ผู้จัดทำ / Authors
+
+- **อาจารย์ ดร.จำรูญ ศรีชัยชนะ** — อาจารย์ประจำสาขาวิชาภูมิศาสตร์และภูมิสารสนเทศ คณะมนุษยศาสตร์และสังคมศาสตร์ มหาวิทยาลัยทักษิณ
+- **ผู้ช่วยศาสตราจารย์มณฑาทิพย์ โสมมีชัย** — อาจารย์ประจำภาควิชาวนวัฒนวิทยา คณะวนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์
+
 ## แหล่งข้อมูล / Data sources
 
 - The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind (CC-BY 4.0).
