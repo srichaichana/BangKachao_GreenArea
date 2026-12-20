@@ -298,12 +298,49 @@ function shareChart(share, title) {
     .setOptions({title: title, hAxis: {title: 'ปี / Year'}, vAxis: {title: '% ของพื้นที่บก', viewWindow: {min: 0}},
                  lineWidth: 2, pointSize: 3, series: {6: {lineWidth: 4, color: '1f6feb'}}, height: 280});
 }
+// ปัดเศษแบบครึ่งขึ้น (คิดเครื่องหมาย) / half-up rounding, sign-aware
+function rnd(v, d) {
+  if (v === null || v === undefined || isNaN(v)) return null;
+  var m = Math.pow(10, d), r = Math.round(Math.abs(v) * m + 1e-9) / m;
+  return v < 0 ? -r : r;
+}
+// ช่องรอผล แล้วแทนที่ด้วยกราฟเมื่อคำนวณเสร็จ / placeholder replaced by the chart when the server answers
+function lazy(eeObj, build) {
+  var holder = ui.Panel();
+  holder.add(label('กำลังคำนวณ… / Computing…', {color: '#9e9e9e', fontSize: '12px', margin: '4px 8px'}));
+  eeObj.evaluate(function (v, err) {
+    holder.clear();
+    if (err) { holder.add(label('คำนวณไม่สำเร็จ / Error: ' + err, {color: '#d73027', fontSize: '12px', margin: '4px 8px'})); return; }
+    holder.add(build(v));
+  });
+  return holder;
+}
 function stabilityChart(img) {
-  return ui.Chart.feature.byProperty({features: cellStatsFC(img), xProperties: yearLabels(''), seriesProperty: 'type'})
-    .setChartType('LineChart')
-    .setOptions({title: 'ตรวจความนิ่ง: ดัชนีที่เซลล์ภาคสนาม / Stability check at field cells',
-                 hAxis: {title: 'ปี / Year'}, vAxis: {title: 'N−E index'}, pointSize: 4,
-                 colors: ['1b7837', 'd95f02', '7570b3'], height: 230});
+  return lazy(cellMeans(img), function (cm) {
+    var rows = [['ปี / Year', 'N ป่าอนุรักษ์ / conservation forest', 'E สวนผสม / mixed orchard', 'U ในเมือง / urban']];
+    CONFIG.years.forEach(function (y) {
+      rows.push([String(y)].concat(['N', 'E', 'U'].map(function (k) {
+        var v = cm[k] ? cm[k]['y' + y] : null;
+        return (v === null || v === undefined) ? null : Number(v);
+      })));
+    });
+    return ui.Chart(rows, 'LineChart', {title: 'ตรวจความนิ่ง: ดัชนีที่เซลล์ภาคสนาม / Stability check at field cells',
+      hAxis: {title: 'ปี / Year'}, vAxis: {title: 'N−E index'}, pointSize: 4, lineWidth: 2,
+      colors: ['#1b7837', '#d95f02', '#7570b3'], legend: {position: 'bottom'}, height: 260});
+  });
+}
+// ตารางเรียงคอลัมน์ตามที่กำหนด ปัดเศษ / table with fixed column order and rounding
+function tableOf(fc, props, heads, decimals) {
+  return lazy(fc.select(props).toList(50), function (feats) {
+    var rows = [heads];
+    feats.forEach(function (f) {
+      rows.push(props.map(function (p, k) {
+        var v = f.properties[p];
+        return k === 0 ? String(v) : rnd(Number(v), decimals[k]);
+      }));
+    });
+    return ui.Chart(rows, 'Table', {allowHtml: false});
+  });
 }
 function downloadLinks(fc, props, name) {
   out.add(ui.Label('⬇ ดาวน์โหลด ' + name + ' CSV', {fontSize: '12px', margin: '4px 8px'},
@@ -333,9 +370,9 @@ function drawProject() {
     .setChartType('ColumnChart').setSeriesNames(['เพิ่ม / gain', 'ลด / loss', 'สุทธิ / net'])
     .setOptions({title: 'พื้นที่เพิ่มและลด ' + yr(P.before) + ' → ' + yr(P.end) + ' (ha)',
                  colors: ['1a9850', 'd73027', '263238'], vAxis: {title: 'ha'}, height: 250});
-  var tbl = ui.Chart.feature.byFeature({features: share.select(['name_th', 'before_pct', 'during_pct', 'end_pct', 'after_pct',
-                                                                'end_minus_before_pp', 'after_minus_before_pp']), xProperty: 'name_th'})
-    .setChartType('Table');
+  var tbl = tableOf(share, ['name_th', 'before_pct', 'during_pct', 'end_pct', 'after_pct', 'end_minus_before_pp', 'after_minus_before_pp'],
+                    ['ตำบล', 'ก่อน %', 'ระหว่าง %', 'ท้ายแผน %', 'หลังแผน %', 'ท้าย−ก่อน (pp)', 'หลัง−ก่อน (pp)'],
+                    [0, 1, 1, 1, 1, 1, 1]);
   out.clear();
   out.add(label('ผลช่วงโครงการ / Project-period results', H2));
   out.add(c2); out.add(c3); out.add(c1); out.add(c4);
@@ -358,8 +395,8 @@ function drawLong() {
     .setChartType('ColumnChart').setSeriesNames(['เพิ่ม / gain', 'ลด / loss', 'สุทธิ / net'])
     .setOptions({title: 'การเปลี่ยนแปลงพื้นที่คล้ายป่า (ha) ' + yr(LONG.a) + ' → ' + yr(LONG.b),
                  colors: ['1a9850', 'd73027', '263238'], vAxis: {title: 'ha'}, height: 260});
-  var tbl = ui.Chart.feature.byFeature({features: chg.select(['name_th', 'early_ha', 'late_ha', 'gain_ha', 'loss_ha', 'net_ha']),
-                                       xProperty: 'name_th'}).setChartType('Table');
+  var tbl = tableOf(chg, ['name_th', 'early_ha', 'late_ha', 'gain_ha', 'loss_ha', 'net_ha'],
+                    ['ตำบล', 'ช่วงต้น (ha)', 'ช่วงท้าย (ha)', 'เพิ่ม (ha)', 'ลด (ha)', 'สุทธิ (ha)'], [0, 1, 1, 1, 1, 1]);
   out.clear();
   out.add(label('ผลช่วงยาว / Long-period results', H2));
   out.add(shareChart(share, 'สัดส่วนพื้นที่คล้ายป่า (% ของพื้นที่บก) 2017–2025' + (adj ? ' · ปรับระดับแล้ว' : '')));
@@ -394,13 +431,19 @@ map.onClick(function (c) {
   inspector.style().set('shown', true);
   inspector.clear();
   var vals = img.reduceRegion({reducer: ee.Reducer.mean(), geometry: pt.buffer(10), scale: CONFIG.scale, crs: CONFIG.crs});
-  var fc = ee.FeatureCollection(CONFIG.years.map(function (y) {
-    return ee.Feature(null, {year: y, index: vals.get('y' + y)});
+  var title = 'ดัชนี N−E ที่จุด / at point ' + c.lat.toFixed(5) + ', ' + c.lon.toFixed(5);
+  inspector.add(lazy(vals, function (v) {
+    var rows = [['ปี / Year', 'N−E index']], any = false;
+    CONFIG.years.forEach(function (y) {
+      var x = v['y' + y];
+      if (x !== null && x !== undefined) any = true;
+      rows.push([String(y), (x === null || x === undefined) ? null : Number(x)]);
+    });
+    if (!any) return label('จุดนี้ไม่มีค่า (น้ำหรือนอกพื้นที่) / No value here (water or outside the area)',
+                           {fontSize: '12px', margin: '4px 8px'});
+    return ui.Chart(rows, 'LineChart', {title: title, legend: {position: 'none'}, pointSize: 4, height: 200,
+                                        vAxis: {viewWindow: {min: -0.15, max: 0.15}}, colors: ['#01665e']});
   }));
-  inspector.add(ui.Chart.feature.byFeature(fc, 'year', ['index']).setChartType('LineChart')
-    .setOptions({title: 'ดัชนี N−E ที่จุด / at point ' + c.lat.toFixed(5) + ', ' + c.lon.toFixed(5),
-                 legend: {position: 'none'}, pointSize: 4, height: 200,
-                 vAxis: {viewWindow: {min: -0.15, max: 0.15}}, colors: ['01665e']}));
   inspector.add(ui.Button({label: 'ปิด / Close', onClick: function () { inspector.style().set('shown', false); }}));
 });
 
