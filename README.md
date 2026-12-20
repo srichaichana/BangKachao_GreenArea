@@ -58,7 +58,6 @@ BangKachao_GreenArea/
 ├── docs/data/*.csv                    # ผลจาก notebook (สัดส่วนรายปี การเปลี่ยนแปลง ดัชนีที่เซลล์ภาคสนาม แบบจำลอง AGC)
 ├── docs/img/*.png                     # รูปจาก notebook
 ├── docs/vendor/chart.umd.min.js       # Chart.js 4.4.1 (MIT)
-├── notebooks/AEF_BangKachao_AGC.ipynb # Colab: ทดสอบ embedding กับ AGC และวิเคราะห์การเปลี่ยนแปลง
 └── boundary/bangkrachao_6tambon.geojson
 ```
 
@@ -77,11 +76,6 @@ BangKachao_GreenArea/
 ## 2. เปิด GitHub Pages
 
 **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `docs`** แล้วรอ 1–2 นาที
-
-## 3. รัน notebook (ถ้าต้องการคำนวณใหม่)
-
-เปิด `notebooks/AEF_BangKachao_AGC.ipynb` ใน Google Colab ใส่ `Table_S1_S2.xlsx` และ `bangkrachao.zip` ในโฟลเดอร์ Drive `AEF_BangKachao`
-แล้วนำไฟล์ CSV ที่ได้ไปแทนใน `docs/data/`
 
 ## แหล่งข้อมูล / Data sources
 
